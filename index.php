@@ -10,7 +10,6 @@ Authorization::cekLogin();
 
 $user = new PersonalUser($_SESSION['user_id'], $_SESSION['nama']);
 $task = new Task($koneksi);
-
 ?>
 
 <!DOCTYPE html>
@@ -27,6 +26,8 @@ $task = new Task($koneksi);
     Selamat datang, <?php echo htmlspecialchars($_SESSION['nama']); ?>!
     <a href="logout.php">Logout</a>
 </p>
+
+<h3>Tambah Tugas</h3>
 
 <form action="tambah.php" method="POST">
     <label>Nama Tugas:</label>
@@ -84,17 +85,23 @@ $task = new Task($koneksi);
     Total tugas: <?php echo Task::total($koneksi, $user->getId()); ?>
 </p>
 
-<h3>Riwayat Aktivitas</h3>
+<hr>
 
-<ul>
-    <?php
-    $riwayat = $task->tampilkanRiwayatAktivitas();
+<h3>Riwayat Aktivitas Pengguna</h3>
 
+<?php
+$riwayat = $task->tampilkanRiwayatAktivitas();
+
+if (count($riwayat) > 0) {
+    echo "<ul>";
     foreach ($riwayat as $aktivitas) {
         echo "<li>" . htmlspecialchars($aktivitas) . "</li>";
     }
-    ?>
-</ul>
+    echo "</ul>";
+} else {
+    echo "<p>Belum ada aktivitas.</p>";
+}
+?>
 
 </body>
 </html>
