@@ -1,3 +1,4 @@
+
 <?php
 require_once "koneksi.php";
 require_once __DIR__ . "/class/User.php";
@@ -9,6 +10,7 @@ Authorization::cekLogin();
 
 $user = new PersonalUser($_SESSION['user_id'], $_SESSION['nama']);
 $task = new Task($koneksi);
+
 ?>
 
 <!DOCTYPE html>
@@ -50,7 +52,6 @@ $task = new Task($koneksi);
     ?>
     <tr>
         <td><?php echo $no++; ?></td>
-
         <td><?php echo htmlspecialchars($row['nama_tugas']); ?></td>
 
         <td>
@@ -62,7 +63,6 @@ $task = new Task($koneksi);
                     <option value="Belum Selesai" <?php if ($row['status'] == "Belum Selesai") echo "selected"; ?>>
                         Belum Selesai
                     </option>
-
                     <option value="Selesai" <?php if ($row['status'] == "Selesai") echo "selected"; ?>>
                         Selesai
                     </option>
@@ -83,6 +83,18 @@ $task = new Task($koneksi);
 <p>
     Total tugas: <?php echo Task::total($koneksi, $user->getId()); ?>
 </p>
+
+<h3>Riwayat Aktivitas</h3>
+
+<ul>
+    <?php
+    $riwayat = $task->tampilkanRiwayatAktivitas();
+
+    foreach ($riwayat as $aktivitas) {
+        echo "<li>" . htmlspecialchars($aktivitas) . "</li>";
+    }
+    ?>
+</ul>
 
 </body>
 </html>
